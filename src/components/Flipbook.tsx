@@ -3,7 +3,7 @@ import HTMLFlipBook from "react-pageflip";
 import { ChevronLeft, ChevronRight, Download, Grid3X3, X, ZoomIn, ZoomOut } from "lucide-react";
 import React from "react";
 
-const TOTAL_PAGES = 12;
+const TOTAL_PAGES = 16;
 
 const getPageUrl = (pageNum: number) => `/catalog/pages/${pageNum}.jpg`;
 
