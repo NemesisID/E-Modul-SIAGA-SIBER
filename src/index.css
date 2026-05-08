@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 150 10% 97%;
+    --foreground: 150 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 20% 10%;
+
+    --primary: 145 63% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 8 80% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 150 10% 93%;
+    --muted-foreground: 150 5% 45%;
+
+    --accent: 145 40% 92%;
+    --accent-foreground: 145 63% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 10% 88%;
+    --input: 150 10% 88%;
+    --ring: 145 63% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --flipbook-bg: 150 8% 12%;
+    --flipbook-page: 40 20% 96%;
+    --flipbook-shadow: 0 0% 0%;
+    --flipbook-toolbar: 150 10% 18%;
+    --flipbook-toolbar-fg: 0 0% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* Flipbook page flip animation */
+@keyframes page-flip-right {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes page-flip-left {
+  0% { transform: rotateY(-180deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+.flipbook-page {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform-origin: left center;
+}
+
+.flipbook-page.flipping {
+  animation: page-flip-right 0.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.flipbook-page.flipping-back {
+  animation: page-flip-left 0.6s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+/* Hide all scrollbars */
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
