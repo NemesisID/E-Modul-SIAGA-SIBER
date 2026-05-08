@@ -51,19 +51,38 @@ const Flipbook = () => {
     const calc = () => {
       if (!containerRef.current) return;
       const cw = containerRef.current.clientWidth;
-      const mobile = cw < 640;
+      const ch = containerRef.current.clientHeight;
+      const mobile = cw < 768; // Adjust breakpoint for mobile/portrait behavior
       const ratio = 2340 / 1655;
 
       let pageW: number;
+      let pageH: number;
+
       if (mobile) {
-        // Single page mode: page fills width with padding
-        pageW = cw - 40;
+        // Single page mode: try to fill width first with padding
+        pageW = cw - 32;
+        pageH = Math.floor(pageW * ratio);
+
+        // If it still overflows vertically, scale down by height
+        if (pageH > ch - 32) {
+          pageH = ch - 32;
+          pageW = Math.floor(pageH / ratio);
+        }
       } else {
         // Spread mode: each page is half the available width
-        pageW = Math.floor((cw - 60) / 2);
+        pageW = Math.floor((cw - 80) / 2);
+        pageH = Math.floor(pageW * ratio);
+
+        // If it overflows vertically, scale down by height
+        if (pageH > ch - 64) {
+          pageH = ch - 64;
+          pageW = Math.floor(pageH / ratio);
+        }
       }
-      pageW = Math.max(200, pageW);
-      const pageH = Math.floor(pageW * ratio);
+
+      // Ensure minimum sensible size
+      pageW = Math.max(150, pageW);
+      pageH = Math.floor(pageW * ratio);
 
       setBookSize({ w: pageW, h: pageH });
       setIsMobile((prev) => {
@@ -128,9 +147,9 @@ const Flipbook = () => {
         : `${displayPage}`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-flipbook-bg">
+    <div className="flex flex-col h-screen overflow-hidden bg-gradient-to-br from-flipbook-bg to-flipbook-bg/90">
       {/* Toolbar */}
-      <div className="flex items-center justify-between px-2 sm:px-4 py-2 bg-flipbook-toolbar text-flipbook-toolbar-fg z-20 shrink-0 sticky top-0 gap-1">
+      <div className="flex items-center justify-between px-3 sm:px-6 py-3 bg-flipbook-toolbar/95 backdrop-blur-md text-flipbook-toolbar-fg shadow-md z-20 shrink-0 transition-all gap-1">
         <div className="flex items-center gap-2 shrink-0">
           <h1 className="text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap">
             E-Modul SIAGA Siber
@@ -172,25 +191,25 @@ const Flipbook = () => {
         </div>
       </div>
 
-      {/* Main area - scrollable */}
+      {/* Main area - perfect fit */}
       <div
         ref={containerRef}
-        className="flex flex-col items-center justify-start py-4 sm:py-6 relative"
+        className="flex-1 flex flex-col items-center justify-center relative overflow-hidden"
       >
         {/* Navigation arrows */}
         <button
           onClick={goPrev}
           disabled={currentPage === 0}
-          className="fixed left-1 sm:left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 md:p-3 rounded-full bg-flipbook-toolbar/80 text-flipbook-toolbar-fg hover:bg-flipbook-toolbar transition-all disabled:opacity-20 disabled:cursor-not-allowed"
+          className="fixed left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-3 rounded-full bg-flipbook-toolbar/70 backdrop-blur-sm text-flipbook-toolbar-fg hover:bg-primary hover:text-primary-foreground hover:scale-110 shadow-lg transition-all disabled:opacity-0 disabled:cursor-not-allowed"
         >
-          <ChevronLeft size={20} className="sm:w-6 sm:h-6" />
+          <ChevronLeft size={24} className="sm:w-8 sm:h-8" />
         </button>
         <button
           onClick={goNext}
           disabled={currentPage >= TOTAL_PAGES - 1}
-          className="fixed right-1 sm:right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 md:p-3 rounded-full bg-flipbook-toolbar/80 text-flipbook-toolbar-fg hover:bg-flipbook-toolbar transition-all disabled:opacity-20 disabled:cursor-not-allowed"
+          className="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-3 rounded-full bg-flipbook-toolbar/70 backdrop-blur-sm text-flipbook-toolbar-fg hover:bg-primary hover:text-primary-foreground hover:scale-110 shadow-lg transition-all disabled:opacity-0 disabled:cursor-not-allowed"
         >
-          <ChevronRight size={20} className="sm:w-6 sm:h-6" />
+          <ChevronRight size={24} className="sm:w-8 sm:h-8" />
         </button>
 
         <div
